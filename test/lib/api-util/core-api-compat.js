@@ -5,7 +5,9 @@ const express = require( 'express' );
 const sinon = require( 'sinon' );
 const server = require( '../../utils/server' );
 const testUtil = require( '../../utils/testUtil' );
-const { HTTPTitleRedirectError, httpTitleRedirectErrorMiddleware, followRequest } = require( '../../../lib/core-api-compat' );
+const {
+	HTTPTitleRedirectError, httpTitleRedirectErrorMiddleware, followRequest, coreAPIParsoidGet
+} = require( '../../../lib/core-api-compat' );
 const preq = require( 'preq' );
 const { Template } = require( 'swagger-router' );
 const { HTTPError } = require( '../../../lib/util' );
@@ -72,6 +74,53 @@ describe( 'lib:core-api-compat unit tests', () => {
 		}, Error );
 	} );
 
+} );
+
+describe( 'lib:core-api-compat revision requests', () => {
+	const revisionResponse = () => ( {
+		status: 200,
+		headers: {},
+		body: {
+			id: 484,
+			timestamp: '2001-06-01T00:00:00Z',
+			html: '<html></html>',
+			page: { id: 7, key: 'Other_page', title: 'Other page' }
+		}
+	} );
+
+	const mockReq = ( mwPageInfo ) => ( {
+		params: { domain: 'de.wikipedia.org', title: 'DB-Baureihe 483', revision: '484' },
+		mwPageInfo,
+		app: { corerevisionhtml_tpl: { expand: ( x ) => x } },
+		issueRequest: sinon.stub().resolves( revisionResponse() )
+	} );
+
+	it( 'should reject a revision of a different page', async () => {
+		const req = mockReq( { pageid: 12345, title: 'DB-Baureihe 483' } );
+		await assert.fails( coreAPIParsoidGet( req, { params: {} } ), ( err ) => {
+			assert.ok( err instanceof HTTPError );
+			assert.equal( err.status, 404 );
+		} );
+	} );
+
+	it( 'should not check the page if the title has no page', async () => {
+		const req = mockReq( { title: 'DB-Baureihe 483', missing: true } );
+		const res = await coreAPIParsoidGet( req, { params: {} } );
+		assert.equal( res.body, '<html></html>' );
+	} );
+
+	it( 'should accept a revision of the requested page', async () => {
+		const req = mockReq( { pageid: 7, title: 'Other page' } );
+		const res = await coreAPIParsoidGet( req, { params: {} } );
+		assert.equal( res.body, '<html></html>' );
+		assert.ok( res.headers.etag.startsWith( '484/' ) );
+	} );
+
+	it( 'should not check the page if the page of the title is unknown', async () => {
+		const req = mockReq( undefined );
+		const res = await coreAPIParsoidGet( req, { params: {} } );
+		assert.equal( res.body, '<html></html>' );
+	} );
 } );
 
 describe( 'PCS configured to redirect', function () {

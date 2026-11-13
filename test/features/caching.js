@@ -8,7 +8,7 @@ const assert = require( '../utils/assert.js' );
 const server = require( '../utils/server' );
 const sinon = require( 'sinon' );
 const cassandra = require( '@wikimedia/cassandra-storage' );
-const { initCache, purgeEvents } = require( '../../lib/caching.js' );
+const { defaultKeyFunc, initCache, purgeEvents } = require( '../../lib/caching.js' );
 const { isObject } = require( 'underscore' );
 const testUtil = require( '../utils/testUtil.js' );
 const { purgeLanguageVariants, isPregenerationRequest } = require( '../../lib/caching' );
@@ -49,6 +49,22 @@ describe( 'Cache config', () => {
 		const initArgs = cassandra.Engine.getCall( 0 ).args[ 0 ];
 		assert.deepEqual( initArgs.tls.ca, [ '/path/to/file' ] );
 		sinon.restore();
+	} );
+} );
+
+describe( 'Cache key', () => {
+	const key = ( path ) => defaultKeyFunc( { originalUrl: `/de.wikipedia.org/v1/page/summary/${ path }` } );
+
+	it( 'should decode the URL', () => {
+		assert.equal( key( 'K%C3%B6ln%20Hbf' ), '/de.wikipedia.org/v1/page/summary/Köln Hbf' );
+	} );
+
+	it( 'should keep an encoded slash in the key', () => {
+		assert.ok( key( 'DB-Baureihe_483%2F484' ) !== key( 'DB-Baureihe_483/484' ) );
+	} );
+
+	it( 'should keep an encoded question mark in the key', () => {
+		assert.ok( key( 'How_Are_You%3F_(film)' ) !== key( 'How_Are_You?_(film)' ) );
 	} );
 } );
 
