@@ -1,0 +1,22 @@
+{
+	"@metadata": {
+		"authors": [
+			"Srf123"
+		]
+	},
+	"description-add-link-title": "ಲೇಖನದ ವಿವರಣೆಯನ್ನು ಸೇರಿಸಿ",
+	"article-read-more-title": "ಇನ್ನೂ ಓದಿ",
+	"table-title-other": "ಹೆಚ್ಚಿನ ಮಾಹಿತಿ",
+	"page-edit-history": "ಸಂಪಾದನೆ ಇತಿಹಾಸವನ್ನು ನೋಡಿ",
+	"info-box-close-text": "ಮುಚ್ಚಿ",
+	"page-talk-page": "ಚರ್ಚೆ ಪುಟವನ್ನು ವೀಕ್ಷಿಸಿ",
+	"view-in-browser-footer-link": "ಲೇಖನವನ್ನು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ",
+	"page-location": "ಭೂಪಟದಲ್ಲಿ ನೋಡಿ",
+	"page-similar-titles": "ಇದೇ ರೀತಿಯ ಪುಟಗಳು",
+	"article-about-title": "ಈ ಲೇಖನದ ಬಗ್ಗೆ",
+	"page-issues": "ಪುಟ ಸಮಸ್ಯೆಗಳು",
+	"page-read-in-other-languages": "{{PLURAL:$1|$1 ಇತರ ಭಾಷೆಯಲ್ಲಿ|$1 ಇತರ ಭಾಷೆಗಳಲ್ಲಿ}} ಲಭ್ಯವಿದೆ",
+	"article-edit-button": "ವಿಭಾಗವನ್ನು ಸಂಪಾದಿಸಿ",
+	"article-edit-protected-button": "ಸಂರಕ್ಷಿತ ಪುಟದಲ್ಲಿರುವ ವಿಭಾಗವನ್ನು ಸಂಪಾದಿಸಿ",
+	"article-section-expand": "ವಿಭಾಗವನ್ನು ವಿಸ್ತರಿಸಿ"
+}
